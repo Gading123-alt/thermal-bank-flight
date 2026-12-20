@@ -19,8 +19,14 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
+// Thermal Bank hands in its dawn-post chart: 24 rings, 14 thermals and
+// seven islands of static canvas flight, height banked and spent.
+const ENTRY_NAME = 'THERMAL BANK — height is currency';
+const ENTRY_ROUTE = '24 rings · 14 thermals · 7 islands · 5 bird flocks';
+
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+console.error(`${ENTRY_NAME} (${ENTRY_ROUTE}) -> ${out}`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
